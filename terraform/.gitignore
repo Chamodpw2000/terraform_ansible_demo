@@ -1,2 +1,6 @@
 .terraform*
 backend/terraform.tfstate
+backend/terraform.tfstate.backup
+generated-key.pem
+
+

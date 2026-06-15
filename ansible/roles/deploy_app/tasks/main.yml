@@ -1,0 +1,25 @@
+---
+- name: Create app directory
+  file:
+    path: /var/www/demo-app
+    state: directory
+    owner: nginx
+    group: nginx
+    mode: '0755'
+
+- name: Copy app files
+  copy:
+    src: /mnt/d/terraform+ansible/app/
+    dest: /var/www/demo-app/
+    owner: nginx
+    group: nginx
+    mode: '0644'
+
+- name: Verify app files deployed
+  stat:
+    path: /var/www/demo-app/index.html
+  register: app_status
+
+- name: Confirm deployment
+  debug:
+    msg: "App deployed successfully: {{ app_status.stat.exists }}"

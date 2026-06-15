@@ -23,8 +23,3 @@ output "ec2_security_group_id" {
   value       = module.ec2.security_group_id
 }
 
-output "ec2_private_key_pem" {
-  description = "Private key for SSH access (save this immediately after apply)"
-  value       = module.ec2.private_key_pem
-  sensitive   = true
-}

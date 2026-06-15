@@ -12,16 +12,16 @@ terraform {
   }
 
   backend "s3" {
-    bucket = "terraform-eks-state-bucket-chamod-us-east-1"
+    bucket = "demo-terraform-eks-chamod-state-bucket-chamod-apsouth1-20250818"
     key = "terraform.tfstate"
-    region  = "us-east-1"
+    region  = "ap-south-1"
     dynamodb_table = "terraform-eks-state-locks" 
     encrypt = true
   }
 }
 
 provider "aws" {
-  region = "us-east-1"
+  region = "ap-south-1"
 }
 
 module "vpc" {

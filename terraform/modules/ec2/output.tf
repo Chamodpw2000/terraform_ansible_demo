@@ -18,10 +18,4 @@ output "security_group_id" {
   value       = aws_security_group.main.id
 }
 
-output "private_key_pem" {
-  description = "Private key for SSH access (save this immediately after apply)"
-  value       = tls_private_key.main.private_key_pem
-  sensitive   = true
-}
-
 

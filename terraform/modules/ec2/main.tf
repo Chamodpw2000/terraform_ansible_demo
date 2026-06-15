@@ -1,13 +1,3 @@
-resource "tls_private_key" "main" {
-  algorithm = "RSA"
-  rsa_bits  = 4096
-}
-
-resource "aws_key_pair" "main" {
-  key_name   = var.key_name
-  public_key = tls_private_key.main.public_key_openssh
-}
-
 resource "aws_security_group" "main" {
   name        = "${var.name}-sg"
   description = "Security group for ${var.name} EC2 instances"
@@ -78,5 +68,5 @@ resource "aws_instance" "main" {
     Name = "${var.name}-instance-${count.index + 1}"
   }
 
-  depends_on = [aws_key_pair.main, aws_security_group.main]
+  depends_on = [aws_security_group.main]
 }

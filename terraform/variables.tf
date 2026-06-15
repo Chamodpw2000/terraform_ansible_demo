@@ -6,7 +6,7 @@ variable "vpc_cidr" {
 variable "availability_zones" {
   description = "Availability zones"
   type        = list(string)
-  default     = ["us-east-1a", "us-east-1b", "us-east-1c"]
+  default     = ["ap-south-1a", "ap-south-1b", "ap-south-1c"]
 }
 
 variable "public_subnet_cidrs" {
@@ -39,9 +39,9 @@ variable "ec2_name" {
 }
 
 variable "ec2_ami_id" {
-  description = "AMI ID for the EC2 instance (Ubuntu 22.04 LTS in us-east-1)"
+  description = "AMI ID for the EC2 instance (Ubuntu 22.04 LTS in ap-south-1)"
   type        = string
-  default     = "ami-091138d0f0d41ff90"
+  default     = "ami-0e38835daf6b8a2b9"
 }
 
 variable "ec2_instance_type" {
